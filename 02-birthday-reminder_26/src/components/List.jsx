@@ -1,13 +1,12 @@
-import Person from './Person.jsx';
+import Person from "./Person";
 
-function List({ people }){
-    return ( 
-        <section>
-            {people.map((person) => (
-                <Person key={person.id} {...person} />
-            ))}
-        </section>
-    )
+export default function List({ rows, onDelete }) {
+  if (rows.length === 0) return <p>No birthdays yet.</p>;
+  return (
+    <div>
+      {rows.map((p) => (
+        <Person key={p.id} person={p} onDelete={onDelete} />
+      ))}
+    </div>
+  );
 }
-
-export default List;

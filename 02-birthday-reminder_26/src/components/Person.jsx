@@ -1,17 +1,16 @@
-function Person({name,age}){
-    const initials = name
-        .split('')
-        .map((part) => part [0])
-        .join('')
+import { formatCountdown } from "../birthdayUtils";
 
-    return (
-    <article className="person">
-        <div className="avatar">{initials}</div>
-        <div>
-            <h4>{name}</h4>
-            <p>{age} years</p>
-        </div>
-    </article>
-)
+export default function Person({ person, onDelete }) {
+  const { id, name, date, time, status } = person;
+  return (
+    <div className="person">
+      <div className="avatar">{name.charAt(0).toUpperCase()}</div>
+      <div>
+        <h4>{name}</h4>
+        <p>{date} at {time}</p>
+        <p>{status.isToday ? "Happy birthday!" : formatCountdown(status.msLeft)}</p>
+      </div>
+      <button onClick={() => onDelete(id)}>Delete</button>
+    </div>
+  );
 }
-export default Person;
